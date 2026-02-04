@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepatu Lari - SepatuKita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            padding-top: 100px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Kategori Header */
+        .category-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .category-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .category-header p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Produk */
+        .brand-section {
+            margin-bottom: 60px;
+        }
+
+        .brand-title {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .brand-title h2 {
+            display: inline-block;
+            background: white;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            color: var(--dark);
+        }
+
+        .brand-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .size-options {
+            margin-bottom: 15px;
+        }
+
+        .size-options h4 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--gray);
+        }
+
+        .sizes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .size {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .size:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .size.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: #ff5252;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b1b1b1;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b1b1b1;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Sepatu<span>Kita</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="#" class="active">Lari</a></li>
+                    <li><a href="futsal.html">Futsal</a></li>
+                    <li><a href="casual.html">Casual</a></li>
+                    <li><a href="gunung.html">Gunung</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kategori Header -->
+    <section class="category-header">
+        <div class="container">
+            <h1>Sepatu Lari</h1>
+            <p>Temukan koleksi sepatu lari terbaik dengan kualitas terjamin untuk mendukung aktivitas lari Anda. Tersedia berbagai ukuran dari 39-48.</p>
+        </div>
+    </section>
+
+    <!-- Merek Nike -->
+    <section class="brand-section">
+        <div class="container">
+            <div class="brand-title">
+                <h2>Nike Running</h2>
+            </div>
+            <div class="products">
+                <!-- Produk 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/5c534955-2f0e-4d6c-8e20-7a3d8e9b3a1a/air-zoom-pegasus-40-road-running-shoes-1TmlRz.png" alt="Nike Air Zoom Pegasus 40">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Nike Air Zoom Pegasus 40</h3>
+                        <div class="product-price">Rp 1.999.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/5a7e9f4f-9a1c-4d6e-9b5a-8e1d2b0c8d9e/react-miler-3-road-running-shoes-8G6MpP.png" alt="Nike React Miler 3">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Nike React Miler 3</h3>
+                        <div class="product-price">Rp 1.799.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/3c0c6c6e-1b3d-4d8e-a8c4-1c1b2b3c4d5e/air-zoom-alphafly-next-2-road-racing-shoes-1TmlRz.png" alt="Nike Air Zoom Alphafly Next% 2">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Nike Air Zoom Alphafly Next% 2</h3>
+                        <div class="product-price">Rp 4.299.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/9b8c7a6d-5e4d-3c2b-1a0f-9e8d7c6b5a4e/renew-run-3-road-running-shoes-8G6MpP.png" alt="Nike Renew Run 3">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Nike Renew Run 3</h3>
+                        <div class="product-price">Rp 1.299.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merek Adidas -->
+    <section class="brand-section">
+        <div class="container">
+            <div class="brand-title">
+                <h2>Adidas Running</h2>
+            </div>
+            <div class="products">
+                <!-- Produk 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.adidas.com/images/w_600,f_auto,q_auto/4f1f7e3e1f3d4a8e8f1aabc9011a5d8f_9366/Supernova_3.0_Shoes_Black_GX9097_01_standard.jpg" alt="Adidas Supernova 3.0">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Adidas Supernova 3.0</h3>
+                        <div class="product-price">Rp 1.899.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.adidas.com/images/w_600,f_auto,q_auto/5e0b5e5e1f3d4a8e8f1aabc9011a5d8f_9366/Ultraboost_23_Shoes_Black_HP8965_01_standard.jpg" alt="Adidas Ultraboost 23">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Adidas Ultraboost 23</h3>
+                        <div class="product-price">Rp 2.999.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.adidas.com/images/w_600,f_auto,q_auto/8d8e9f0a1f3d4a8e8f1aabc9011a5d8f_9366/Adizero_Adios_Pro_3_Shoes_Black_GZ0127_01_standard.jpg" alt="Adidas Adizero Adios Pro 3">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Adidas Adizero Adios Pro 3</h3>
+                        <div class="product-price">Rp 4.199.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.adidas.com/images/w_600,f_auto,q_auto/1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p/Solarboost_5_Shoes_Black_GY9410_01_standard.jpg" alt="Adidas Solarboost 5">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Adidas Solarboost 5</h3>
+                        <div class="product-price">Rp 2.499.000</div>
+                        <div class="size-options">
+                            <h4>Ukuran:</h4>
+                            <div class="sizes">
+                                <span class="size">39</span>
+                                <span class="size">40</span>
+                                <span class="size">41</span>
+                                <span class="size">42</span>
+                                <span class="size">43</span>
+                                <span class="size">44</span>
+                                <span class="size">45</span>
+                                <span class="size">46</span>
+                                <span class="size">47</span>
+                                <span class="size">48</span>
+                            </div>
+                        </div>
+                        <button class="btn-add-to-cart">+ Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SepatuKita adalah toko sepatu online terpercaya yang menyediakan berbagai macam sepatu berkualitas dengan harga terjangkau.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <a href="#">Beranda</a>
+                    <a href="#">Produk</a>
+                    <a href="#">Tentang Kami</a>
+                    <a href="#">Kontak</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Kategori</h3>
+                    <a href="lari.html">Sepatu Lari</a>
+                    <a href="futsal.html">Sepatu Futsal</a>
+                    <a href="casual.html">Sepatu Casual</a>
+                    <a href="gunung.html">Sepatu Gunung</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Contoh No. 123, Jakarta</p>
+                    <p><i class="fas fa-phone"></i> +62 123 4567 8901</p>
+                    <p><i class="fas fa-envelope"></i> info@sepatukita.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SepatuKita. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk menangani klik ukuran
+        const sizes = document.querySelectorAll('.size');
+        sizes.forEach(size => {
+            size.addEventListener('click', function() {
+                // Hapus class 'selected' dari semua ukuran dalam parent yang sama
+                this.parentNode.querySelectorAll('.size').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                // Tambahkan class 'selected' ke ukuran yang diklik
+                this.classList.add('selected');
+            });
+        });
+
+        // Fungsi keranjang belanja sederhana
+        let cartCount = 0;
+        const cartCountElement = document.querySelector('.cart-count');
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                const selectedSize = productCard.querySelector('.size.selected');
+                
+                if (!selectedSize) {
+                    alert('Silakan pilih ukuran terlebih dahulu');
+                    return;
+                }
+                
+                const size = selectedSize.textContent;
+                cartCount++;
+                cartCountElement.textContent = cartCount;
+                
+                // Animasi tombol
+                this.textContent = 'Ditambahkan!';
+                this.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.textContent = '+ Keranjang';
+                    this.style.backgroundColor = '';
+                }, 2000);
+                
+                console.log(`Ditambahkan ke keranjang: ${productName} - Ukuran ${size}`);
+            });
+        });
+    </script>
+</body>
+</html>
