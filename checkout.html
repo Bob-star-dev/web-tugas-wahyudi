@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SepatuKita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --primary-dark: #4b2cbb;
+            --secondary: #00b894;
+            --danger: #ff6b6b;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gray: #636e72;
+            --light-gray: #dfe6e9;
+            --white: #ffffff;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .checkout-header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f8f9ff 100%);
+            margin-bottom: 30px;
+        }
+
+        .checkout-header h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .step.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--gray);
+        }
+
+        .step.active .step-number {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Checkout Container */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Checkout Form */
+        .checkout-form {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h3 {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-items {
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details h4 {
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .summary-total {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* Coupon Section */
+        .coupon-section {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px dashed #ddd;
+        }
+
+        .coupon-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .coupon-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        /* Delivery Options */
+        .delivery-options {
+            margin: 20px 0;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .delivery-option:hover {
+            border-color: var(--primary);
+        }
+
+        .delivery-option input[type="radio"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .delivery-info {
+            flex: 1;
+        }
+
+        .delivery-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .delivery-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .order-summary {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            margin: 30px 0;
+        }
+
+        .success-message i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+
+        .success-message p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shoe-prints"></i>
+                <span>Sepatu</span>Kita
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Header -->
+    <section class="checkout-header">
+        <div class="container">
+            <h1>Checkout</h1>
+            <p>Lengkapi data diri dan pengiriman Anda</p>
+            
+            <div class="checkout-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span>Pengiriman</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Pembayaran</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Selesai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Checkout -->
+    <div class="container">
+        <!-- Checkout Form -->
+        <form id="checkoutForm" class="checkout-form animate-fade-in">
+            <h3>Detail Pengiriman</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">Nama Depan</label>
+                    <input type="text" id="firstName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Nama Belakang</label>
+                    <input type="text" id="lastName" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Nomor Telepon</label>
+                <input type="tel" id="phone" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Alamat Lengkap</label>
+                <textarea id="address" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">Kota</label>
+                    <input type="text" id="city" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="postalCode">Kode Pos</label>
+                    <input type="text" id="postalCode" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="province">Provinsi</label>
+                <select id="province" class="form-control" required>
+                    <option value="" disabled selected>Pilih Provinsi</option>
+                    <option value="DKI Jakarta">DKI Jakarta</option>
+                    <option value="Jawa Barat">Jawa Barat</option>
+                    <option value="Jawa Tengah">Jawa Tengah</option>
+                    <option value="Jawa Timur">Jawa Timur</option>
+                    <option value="Banten">Banten</option>
+                    <option value="Bali">Bali</option>
+                    <option value="Sumatera Utara">Sumatera Utara</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <h3 style="margin-top: 30px;">Metode Pengiriman</h3>
+            <div class="delivery-options">
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="regular" checked>
+                    <div class="delivery-info">
+                        <h4>Reguler</h4>
+                        <p>Estimasi tiba 3-5 hari kerja</p>
+                    </div>
+                    <div class="delivery-price">Rp 15.000</div>
+                </label>
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="express">
+                    <div class="delivery-info">
+                        <h4>Express</h4>
+                        <p>Estimasi tiba 1-2 hari kerja</p>
+                    </div>
+                    <div class="delivery-price">Rp 30.000</div>
+                </label>
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="same-day">
+                    <div class="delivery-info">
+                        <h4>Same Day</h4>
+                        <p>Diantar hari yang sama (Sesuai ketersediaan)</p>
+                    </div>
+                    <div class="delivery-price">Rp 50.000</div>
+                </label>
+            </div>
+
+            <div class="coupon-section">
+                <h4><i class="fas fa-tag"></i> Punya kode promo?</h4>
+                <div class="coupon-input">
+                    <input type="text" id="couponCode" placeholder="Masukkan kode promo">
+                    <button type="button" id="applyCoupon" class="btn btn-primary">Terapkan</button>
+                </div>
+                <p id="couponMessage" style="margin-top: 10px; font-size: 14px; display: none;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Lanjut ke Pembayaran <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h3>Ringkasan Pesanan</h3>
+            
+            <div class="order-items" id="orderItems">
+                <!-- Items will be added dynamically -->
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="shippingCost">Rp 15.000</span>
+            </div>
+            <div class="summary-row" id="discountRow" style="display: none;">
+                <span>Diskon</span>
+                <span id="discountAmount">-Rp 0</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span id="totalAmount">Rp 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message (Hidden by default) -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <h2>Pesanan Berhasil!</h2>
+        <p>Terima kasih telah berbelanja di SepatuKita. Pesanan Anda sedang diproses.</p>
+        <p>No. Pesanan: <strong>#ORD-<span id="orderNumber"></span></strong></p>
+        <p>Kami akan mengirimkan detail pesanan ke email Anda.</p>
+        <a href="index.html" class="btn btn-primary" style="margin-top: 20px;">
+            <i class="fas fa-home"></i> Kembali ke Beranda
+        </a>
+    </div>
+
+    <script>
+        // Sample cart items (in a real app, this would come from your cart system)
+        const cartItems = [
+            {
+                id: 1,
+                name: 'Sepatu Sneakers Casual',
+                price: 349000,
+                quantity: 1,
+                image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                size: '42'
+            },
+            {
+                id: 2,
+                name: 'Sepatu Lari Sport',
+                price: 599000,
+                quantity: 1,
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
+                size: '41'
+            }
+        ];
+
+        // Available coupons
+        const coupons = {
+            'DISKON10': { type: 'percentage', value: 10, minPurchase: 300000 },
+            'SELAMATDATANG': { type: 'fixed', value: 50000, minPurchase: 200000 },
+            'GRATISONGKIR': { type: 'shipping', value: 100, minPurchase: 500000 }
+        };
+
+        // DOM Elements
+        const orderItemsEl = document.getElementById('orderItems');
+        const subtotalEl = document.getElementById('subtotal');
+        const shippingCostEl = document.getElementById('shippingCost');
+        const totalAmountEl = document.getElementById('totalAmount');
+        const discountRow = document.getElementById('discountRow');
+        const discountAmountEl = document.getElementById('discountAmount');
+        const applyCouponBtn = document.getElementById('applyCoupon');
+        const couponCodeInput = document.getElementById('couponCode');
+        const couponMessage = document.getElementById('couponMessage');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const successMessage = document.getElementById('successMessage');
+        const orderNumberEl = document.getElementById('orderNumber');
+        const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+
+        // State
+        let appliedCoupon = null;
+        let shippingCost = 15000;
+        let discountAmount = 0;
+        let shippingDiscount = 0;
+
+        // Initialize the page
+        function init() {
+            renderOrderItems();
+            updateTotals();
+            setupEventListeners();
+        }
+
+        // Render order items in the summary
+        function renderOrderItems() {
+            orderItemsEl.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'order-item';
+                itemEl.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p>Ukuran: ${item.size}</p>
+                        <p>Jumlah: ${item.quantity}</p>
+                        <div class="item-price">Rp ${formatPrice(item.price * item.quantity)}</div>
+                    </div>
+                `;
+                orderItemsEl.appendChild(itemEl);
+            });
+        }
+
+        // Update all the totals
+        function updateTotals() {
+            const subtotal = calculateSubtotal();
+            const total = subtotal + shippingCost - discountAmount - shippingDiscount;
+            
+            subtotalEl.textContent = `Rp ${formatPrice(subtotal)}`;
+            shippingCostEl.textContent = shippingDiscount > 0 ? 'Gratis' : `Rp ${formatPrice(shippingCost)}`;
+            totalAmountEl.textContent = `Rp ${formatPrice(total)}`;
+            
+            // Show/hide discount row
+            if (appliedCoupon) {
+                discountRow.style.display = 'flex';
+                discountAmountEl.textContent = `-Rp ${formatPrice(discountAmount + shippingDiscount)}`;
+            } else {
+                discountRow.style.display = 'none';
+            }
+        }
+
+        // Calculate subtotal from cart items
+        function calculateSubtotal() {
+            return cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // Format price with thousand separators
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Apply coupon code
+        function applyCoupon() {
+            const code = couponCodeInput.value.trim().toUpperCase();
+            const subtotal = calculateSubtotal();
+            
+            if (!code) {
+                showCouponMessage('Masukkan kode promo', 'var(--warning)');
+                return;
+            }
+            
+            const coupon = coupons[code];
+            
+            if (!coupon) {
+                showCouponMessage('Kode promo tidak valid', 'var(--danger)');
+                return;
+            }
+            
+            if (subtotal < coupon.minPurchase) {
+                showCouponMessage(`Minimal pembelian Rp ${formatPrice(coupon.minPurchase)}`, 'var(--warning)');
+                return;
+            }
+            
+            appliedCoupon = { ...coupon, code };
+            
+            // Calculate discount based on coupon type
+            if (coupon.type === 'percentage') {
+                discountAmount = Math.floor((coupon.value / 100) * subtotal);
+                shippingDiscount = 0;
+            } else if (coupon.type === 'fixed') {
+                discountAmount = coupon.value;
+                shippingDiscount = 0;
+            } else if (coupon.type === 'shipping') {
+                discountAmount = 0;
+                shippingDiscount = shippingCost;
+            }
+            
+            showCouponMessage('Kode promo berhasil digunakan!', 'var(--success)');
+            updateTotals();
+        }
+
+        // Show coupon message
+        function showCouponMessage(message, color) {
+            couponMessage.textContent = message;
+            couponMessage.style.color = color;
+            couponMessage.style.display = 'block';
+            
+            if (color.includes('success')) {
+                couponCodeInput.disabled = true;
+                applyCouponBtn.disabled = true;
+            }
+        }
+
+        // Generate random order number
+        function generateOrderNumber() {
+            return 'ORD' + Math.floor(100000 + Math.random() * 900000);
+        }
+
+        // Handle form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // In a real app, you would send this data to your server
+            const formData = {
+                customer: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    postalCode: document.getElementById('postalCode').value,
+                    province: document.getElementById('province').value
+                },
+                delivery: document.querySelector('input[name="delivery"]:checked').value,
+                coupon: appliedCoupon ? appliedCoupon.code : null,
+                items: cartItems,
+                subtotal: calculateSubtotal(),
+                shipping: shippingCost - shippingDiscount,
+                discount: discountAmount,
+                total: calculateSubtotal() + (shippingCost - shippingDiscount) - discountAmount
+            };
+            
+            console.log('Form submitted:', formData);
+            
+            // Show success message
+            checkoutForm.style.display = 'none';
+            document.querySelector('.order-summary').style.display = 'none';
+            
+            const orderNumber = generateOrderNumber();
+            orderNumberEl.textContent = orderNumber;
+            successMessage.style.display = 'block';
+            
+            // In a real app, you would redirect to a thank you page or show a success message
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Apply coupon button
+            applyCouponBtn.addEventListener('click', applyCoupon);
+            
+            // Coupon input enter key
+            couponCodeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    applyCoupon();
+                }
+            });
+            
+            // Delivery option change
+            deliveryOptions.forEach(option => {
+                option.addEventListener('change', (e) => {
+                    if (e.target.value === 'regular') {
+                        shippingCost = 15000;
+                    } else if (e.target.value === 'express') {
+                        shippingCost = 30000;
+                    } else if (e.target.value === 'same-day') {
+                        shippingCost = 50000;
+                    }
+                    
+                    // Recalculate shipping discount if there's an active shipping coupon
+                    if (appliedCoupon && appliedCoupon.type === 'shipping') {
+                        shippingDiscount = shippingCost;
+                    } else {
+                        shippingDiscount = 0;
+                    }
+                    
+                    updateTotals();
+                });
+            });
+            
+            // Form submission
+            checkoutForm.addEventListener('submit', handleSubmit);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

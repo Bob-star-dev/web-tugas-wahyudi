@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SepatuKita - Toko Sepatu Online Terlengkap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="css/cart.css">
     <style>
         /* Gaya Dasar */
         * {
@@ -15,21 +20,28 @@
         }
 
         :root {
-            --primary: #2ecc71;
-            --secondary: #3498db;
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --primary-dark: #4b2cbb;
+            --secondary: #00b894;
             --dark: #2d3436;
             --light: #f8f9fa;
-            --gray: #6c757d;
+            --gray: #636e72;
+            --light-gray: #dfe6e9;
+            --white: #ffffff;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
         }
 
         body {
-            line-height: 1.6;
+            line-height: 1.7;
             color: var(--dark);
-            background-color: #fff;
+            background-color: var(--white);
             margin: 0;
             padding: 0;
             overflow-x: hidden;
             width: 100%;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .container {
@@ -40,15 +52,33 @@
             box-sizing: border-box;
         }
 
-        /* Header & Navigasi */
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Header & Navigation */
         header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: var(--white);
+            box-shadow: 0 2px 30px rgba(108, 92, 231, 0.1);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
             padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
         }
         
         nav {
@@ -60,10 +90,24 @@
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: 700;
+            font-size: 28px;
+            font-weight: 800;
             color: var(--dark);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 1.5em;
         }
 
         .logo span {
@@ -83,23 +127,62 @@
             text-decoration: none;
             color: var(--dark);
             font-weight: 500;
-            transition: color 0.3s;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 15px;
+            margin: 0 5px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
 
-        .nav-links a:hover {
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--primary);
         }
 
         .cart-icon {
             position: relative;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: rgba(108, 92, 231, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .cart-icon:hover {
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
         }
 
         .cart-count {
             position: absolute;
-            top: -8px;
-            right: -8px;
+            top: -5px;
+            right: -5px;
             background-color: var(--primary);
             color: white;
             border-radius: 50%;
@@ -108,16 +191,130 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 2px solid var(--white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
         /* Hero Section */
-        /* Hero Slider */
-        .slider {
+        .hero {
             position: relative;
             width: 100%;
-            height: 600px;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f8f9ff 100%);
             overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuXzEiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkgc2NhbGUoMSkiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ0cmFuc3BhcmVudCIvPjxwYXRoIGQ9Ik0wIDBoMTAwdjEwMGgtMTAweiIgZmlsbD0icmdiYSgxMDgsIDk5LCAyNTUsIDAuMDMpIi8+PC9wYXR0ZXNuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm5fMSkiLz48L3N2Zz4=') repeat;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(108, 92, 231, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            max-width: 800px;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(-50%) translateY(0px); }
+            50% { transform: translateY(-50%) translateY(-20px); }
+            100% { transform: translateY(-50%) translateY(0px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .slide {
@@ -307,22 +504,38 @@
         .products {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-            padding: 0 0 80px;
-            width: 100%;
         }
 
         .product-card {
             background: white;
-            border-radius: 10px;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            height: 100%;
+            box-sizing: border-box;
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.03);
         }
 
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: all 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
         }
 
         .product-image {
@@ -391,14 +604,28 @@
             background: none;
             border: 2px solid var(--primary);
             color: var(--primary);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: all 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .add-to-cart i {
+            margin-right: 8px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
         }
 
         .add-to-cart:hover {
@@ -408,8 +635,56 @@
 
         /* Kategori */
         .categories {
-            padding: 80px 0;
-            background-color: #f8f9fa;
+            padding: 100px 0;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .categories::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuXzEiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkgc2NhbGUoMSkiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ0cmFuc3BhcmVudCIvPjxwYXRoIGQ9Ik0wIDBoMTAwdjEwMGgtMTAweiIgZmlsbD0icmdiYSgxMDgsIDk5LCAyNTUsIDAuMDMpIi8+PC9wYXR0ZXNuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm5fMSkiLz48L3N2Zz4=') repeat;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray);
         }
 
         .category-grid {
@@ -417,36 +692,105 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
             padding: 0 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .category-card {
             background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            text-align: center;
             padding: 40px 20px;
-            transition: transform 0.3s;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            height: 100%;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.03);
         }
 
-        .category-card:hover {
-            transform: translateY(-10px);
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: all 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
         }
 
         .category-icon {
-            font-size: 2.5rem;
+            font-size: 3rem;
             color: var(--primary);
             margin-bottom: 20px;
+            display: inline-flex;
+            width: 80px;
+            height: 80px;
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: translateY(-5px);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
         }
 
         .category-card h3 {
             margin-bottom: 15px;
+            font-size: 1.4rem;
             color: var(--dark);
+            transition: color 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .category-card:hover h3::after {
+            width: 100%;
         }
 
         .category-card p {
             color: var(--gray);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 90%;
+            margin: 0 auto 15px;
+            transition: color 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: rgba(108, 92, 231, 0.1);
+        }
+
+        .category-card:hover h3 {
+            color: var(--primary);
         }
 
         /* Footer */
@@ -721,10 +1065,10 @@
                     <li><a href="#tentang">Tentang</a></li>
                     <li><a href="#kontak">Kontak</a></li>
                 </ul>
-                <div class="cart-icon">
+                <a href="checkout.html" class="cart-icon">
                     <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-count">0</span>
-                </div>
+                    <span class="cart-count">2</span>
+                </a>
                 <div class="mobile-menu-btn">
                     <i class="fas fa-bars"></i>
                 </div>
@@ -789,13 +1133,13 @@
                     <h3 class="product-title">Nike Air Max 270</h3>
                     <div class="product-price">
                         <span class="price">Rp 2.499.000</span>
-                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
                     </div>
                 </div>
             </div>
 
             <!-- Produk 2 -->
-            <div class="product-card">
+            <div class="product-card" data-id="2" data-price="2999000">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1511204579483-e5c2b1d69acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bola Futsal">
                     <span class="product-badge">Diskon 20%</span>
@@ -805,13 +1149,13 @@
                     <h3 class="product-title">Adidas Ultraboost 22</h3>
                     <div class="product-price">
                         <span class="price">Rp 2.999.000</span>
-                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
                     </div>
                 </div>
             </div>
 
             <!-- Produk 3 -->
-            <div class="product-card">
+            <div class="product-card" data-id="3" data-price="899000">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1582738412126-4a379ac38337?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kostum Futsal">
                 </div>
@@ -820,13 +1164,13 @@
                     <h3 class="product-title">Puma Kids Runner</h3>
                     <div class="product-price">
                         <span class="price">Rp 899.000</span>
-                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
                     </div>
                 </div>
             </div>
 
             <!-- Produk 4 -->
-            <div class="product-card">
+            <div class="product-card" data-id="4" data-price="1799000">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1511204579483-e5c2b1d69acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Aksesoris Futsal">
                     <span class="product-badge">Baru</span>
@@ -836,7 +1180,7 @@
                     <h3 class="product-title">Ecco Soft 7</h3>
                     <div class="product-price">
                         <span class="price">Rp 1.799.000</span>
-                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
                     </div>
                 </div>
             </div>
@@ -851,34 +1195,42 @@
                 <p>Temukan sepatu sesuai gaya dan kebutuhan Anda</p>
             </div>
             <div class="category-grid">
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-male"></i>
+                <a href="casual.html" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-sneakers"></i>
+                        </div>
+                        <h3>Sepatu Casual</h3>
+                        <p>Nyaman untuk aktivitas sehari-hari</p>
                     </div>
-                    <h3>Sepatu Pria</h3>
-                    <p>Koleksi sepatu pria terbaru dan terlengkap</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-female"></i>
+                </a>
+                <a href="lari.html" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Sepatu Lari</h3>
+                        <p>Didesain untuk kenyamanan berlari</p>
                     </div>
-                    <h3>Sepatu Wanita</h3>
-                    <p>Koleksi sepatu wanita terbaru dan trendi</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-child"></i>
+                </a>
+                <a href="gunung.html" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <h3>Sepatu Gunung</h3>
+                        <p>Kuat dan tahan cuaca ekstrem</p>
                     </div>
-                    <h3>Sepatu Anak</h3>
-                    <p>Nyaman dan aman untuk si kecil</p>
-                </div>
-                <div class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-briefcase"></i>
+                </a>
+                <a href="futsal.html" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h3>Sepatu Futsal</h3>
+                        <p>Optimal untuk permainan futsal</p>
                     </div>
-                    <h3>Sepatu Formal</h3>
-                    <p>Elegansi untuk acara resmi</p>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -1084,6 +1436,45 @@
                     });
                 }
             });
+        });
+    </script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Initialize shopping cart
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productCard = button.closest('.product-card');
+                    const product = {
+                        id: productCard.dataset.id,
+                        name: productCard.querySelector('h3').textContent,
+                        price: parseInt(productCard.dataset.price),
+                        image: productCard.querySelector('img').src
+                    };
+                    
+                    window.shoppingCart.addToCart(product);
+                    
+                    // Show notification
+                    const notification = document.createElement('div');
+                    notification.className = 'notification';
+                    notification.textContent = 'Produk ditambahkan ke keranjang';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.classList.add('show');
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                        setTimeout(() => notification.remove(), 300);
+                    }, 3000);
+                });
+            });
+            
+            // Update cart count on page load
+            window.shoppingCart.updateCartCount();
         });
     </script>
 </body>
